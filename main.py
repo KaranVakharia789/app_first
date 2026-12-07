@@ -1,7 +1,9 @@
 from fastapi import FastAPI
+from dynamicRoute import router as dynamic_router
+
 
 app = FastAPI()
-
+app.include_router(dynamic_router)
 # Home Route
 @app.get("/")
 def home():
