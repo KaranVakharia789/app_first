@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# OS & Editor files
+.DS_Store
+.vscode/
+venv/
+__pycache__/
