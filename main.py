@@ -1,9 +1,11 @@
 from fastapi import FastAPI
 from dynamicRoute import router as dynamic_router
-
+from QueryParam import query_router as get_user
 
 app = FastAPI()
 app.include_router(dynamic_router)
+app.include_router(get_user)
+
 # Home Route
 @app.get("/")
 def home():
