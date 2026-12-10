@@ -41,4 +41,23 @@ def create_user3(user_data: User):
         "user": user_data
     }
 
-#===============================Pydantic Model with List=========================
+#===============================Pydantic Model nested type=========================
+
+class Address(BaseModel):
+    street: str
+    city: str
+    state: str
+    zip_code: str
+
+class UserWithAddress(BaseModel):
+    name: str
+    email: str
+    age: int
+    address: Address
+
+@postRouter.post("/create_user_with_address")
+def create_user_with_address(user_data: UserWithAddress):
+    return {
+        "message": "User with address created successfully!",
+        "user": user_data
+    }
