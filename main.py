@@ -3,12 +3,14 @@ from dynamicRoute import router as dynamic_router
 from QueryParam import query_router as get_user
 from postAPI import postRouter
 from curd import curdApp
+from path_query_body import router_query
 
 app = FastAPI()
 app.include_router(dynamic_router)
 app.include_router(get_user)
 app.include_router(postRouter)
 app.include_router(curdApp)
+app.include_router(router_query)
 
 # Home Route
 @app.get("/")
